@@ -1,0 +1,11 @@
+[project]
+name = "warehouse-mcp"
+version = "0.0.0"
+description = "Standalone MCP server: dbt lineage, run results, freshness and guarded read-only BigQuery SQL."
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"

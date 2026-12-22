@@ -1,0 +1,11 @@
+[project]
+name = "detection"
+version = "0.0.0"
+description = "Classical ML: forecast expected metrics, anomaly scores, drift (PSI), triage model, alert grouping."
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"

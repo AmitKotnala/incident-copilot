@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Secrets & local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+gcp-*.json
+service-account*.json
+
+# dbt
+pipeline/dbt/target/
+pipeline/dbt/dbt_packages/
+pipeline/dbt/logs/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform.lock.hcl.bak
+
+# Node / UI
+node_modules/
+ui/.next/
+ui/out/
+
+# Local agent/tooling scratch
+.superpowers/
+.claude/settings.local.json
+mlruns/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# More secrets (added 2026-12-22)
+*.tfvars
+*.auto.tfvars
+!*.tfvars.example
+credentials.json
+*credentials*.json
+token.json
+pipeline/dbt/profiles.yml
+.envrc
+.direnv/
+
+# Logs, data, model weights
+*.log
+logs/
+/data/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# UI test output
+ui/test-results/
+ui/playwright-report/
+*.tsbuildinfo
+
+# Private docs: personal career plan, kept local only (the repo is public)
+docs/roadmap.md
+docs/plan.md

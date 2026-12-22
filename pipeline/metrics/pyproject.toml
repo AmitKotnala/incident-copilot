@@ -1,0 +1,11 @@
+[project]
+name = "metrics"
+version = "0.0.0"
+description = "Table data-quality metrics (row count, freshness, null rates) into ops."
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
