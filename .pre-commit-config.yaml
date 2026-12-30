@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=schemas/pre-commit-config.json
 # Install once with `make setup`. Ruff and mypy run from the uv lockfile so local == CI.
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
