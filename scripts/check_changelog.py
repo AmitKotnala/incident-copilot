@@ -24,6 +24,13 @@ def discover_module_roots(repo_root: Path = REPO_ROOT) -> list[str]:
     return roots
 
 
+def _code_prefixes(root: str) -> tuple[str, ...]:
+    """Path prefixes that count as code for a module. The trailing slash is deliberate."""
+    if root.startswith("infra/"):
+        return (f"{root}/",)
+    return (f"{root}/src/", f"{root}/models/", f"{root}/app/")
+
+
 def changed_modules_missing_changelog(
     changed_files: list[str], module_roots: list[str]
 ) -> list[str]:
@@ -33,10 +40,14 @@ def changed_modules_missing_changelog(
       - <root>/src/, <root>/models/ or <root>/app/   (packages, pipeline/*, ui)
       - anywhere under <root>/                       (infra/* only)
     Tests-only and docs-only changes do not count.
-
-    M0 warm-up (📚): write your tests first in tests/scripts/, then implement this.
     """
-    raise NotImplementedError
+    changed = set(changed_files)
+    return sorted(
+        root
+        for root in module_roots
+        if f"{root}/CHANGELOG.md" not in changed
+        and any(path.startswith(_code_prefixes(root)) for path in changed)
+    )
 
 
 def git_changed_files(base: str) -> list[str]:
